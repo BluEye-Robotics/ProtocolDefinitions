@@ -320,6 +320,11 @@ message Imu2Tel {
   Imu imu = 1; // Raw IMU data.
 }
 
+// Compass EMI compensation on an X3 Ultra: the rail currents and the offset subtracted from each compass.
+message CompassEmiTel {
+  CompassEmi compass_emi = 1; // Compass EMI compensation.
+}
+
 // Raw IMU data from High Precision IMU
 message ImuHpTel {
   Imu imu = 1; // Raw High Precision IMU data (no magnetometer)

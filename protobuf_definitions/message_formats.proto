@@ -1624,6 +1624,34 @@ message Imu {
   float temperature = 4; // Temperature (°C).
 }
 
+// Compass EMI compensation on an X3 Ultra.
+//
+// The board's own currents shift both magnetometers. The observer subtracts an offset predicted from the
+// Jetson module's rail currents, the tilt and the compass temperature, relative to the conditions of the
+// compass calibration. Imu1Tel and Imu2Tel stay raw: raw minus correction is the field the observer uses.
+message CompassEmi {
+  // State of the compensation.
+  enum State {
+    STATE_UNSPECIFIED = 0; // Unspecified.
+    STATE_NO_MODEL = 1; // No model installed: the rail currents are reported, nothing is subtracted.
+    STATE_NO_REFERENCE = 2; // A model, but no reference yet: calibrate the compass to start correcting.
+    STATE_ACTIVE = 3; // Correcting.
+  }
+
+  // Current on the Jetson module's INA3221 rails.
+  message RailCurrents {
+    float vdd_in = 1; // Total input current, VDD_IN (A).
+    float cpu_gpu_cv = 2; // CPU, GPU and CV current, VDD_CPU_GPU_CV (A).
+    float soc = 3; // SoC current, VDD_SOC (A).
+  }
+
+  State state = 1; // State of the compensation.
+  RailCurrents rail_currents = 2; // Rail currents; absent when they cannot be read.
+  Vector3 imu1_correction = 3; // Subtracted from IMU 1's raw magnetometer (μT); absent unless active.
+  Vector3 imu2_correction = 4; // Subtracted from IMU 2's raw magnetometer (μT); absent unless active.
+  bool tilt_moving = 5; // The compass counts as uncertain while the camera tilt moves.
+}
+
 // Medusa gamma ray sensor spectrometer data.
 message MedusaSpectrometerData {
   google.protobuf.Timestamp drone_time = 6; // Time stamp when the data is received.
