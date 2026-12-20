@@ -12,8 +12,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Google.Protobuf" Version="3.37.0" />
-    <PackageReference Include="Google.Protobuf.Tools" Version="3.37.0">
+    <PackageReference Include="Google.Protobuf" Version="3.37.1" />
+    <PackageReference Include="Google.Protobuf.Tools" Version="3.37.1">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
